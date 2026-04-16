@@ -26,5 +26,13 @@ jobs:
       - name: Run executable
         run: ${{ runner.os == 'Windows' && format('.\build\{0}\cpp_fsm.exe', matrix.config) || './build/cpp_fsm' }}
 
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpp_fsm-${{ matrix.os }}-${{ matrix.config }}
+          path: |
+            build/**
+            app.log
+
       - name: Show log
         run: ${{ runner.os == 'Windows' && 'type app.log' || 'cat app.log' }}
