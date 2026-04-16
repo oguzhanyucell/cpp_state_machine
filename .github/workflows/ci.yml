@@ -24,7 +24,7 @@ jobs:
         run: cmake --build build --config ${{ matrix.config }}
 
       - name: Run executable
-        run: ${{ runner.os == 'Windows' && '.\build\cpp_fsm.exe' || './build/cpp_fsm' }}
+        run: ${{ runner.os == 'Windows' && format('.\build\{0}\cpp_fsm.exe', matrix.config) || './build/cpp_fsm' }}
 
       - name: Show log
         run: ${{ runner.os == 'Windows' && 'type app.log' || 'cat app.log' }}
